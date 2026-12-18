@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artify: the city is the museum</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --plan: #ecedea; --plan-line: #d5d8d2; --ink: #1b2430; --soft: #5a6470; --brass: #c09a45; --plaster: #efebe5;
+    --w-renaissance: #1f2c48; --w-golden: #3e4a54; --w-romantic: #6a2329; --w-salon: #4f5e4e; --w-stone: #46423e; --w-modern: #efeeec;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #f7f7f5; color: var(--ink); font: 16px/1.55 "Archivo", system-ui, sans-serif; }
+  img { display: block; max-width: 100%; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 56px 28px 96px; }
+  .serif { font-family: "Instrument Serif", serif; font-weight: 400; }
+  h1 { font-family: "Instrument Serif"; font-weight: 400; font-size: 3.4rem; line-height: 1; letter-spacing: -.01em; }
+  .lede { max-width: 64ch; color: #333a44; margin-top: 16px; font-size: 1.05rem; }
+  h2 { font-family: "Instrument Serif"; font-weight: 400; font-size: 2.1rem; line-height: 1.05; margin-top: 72px; }
+  .sec-intro { max-width: 64ch; color: #333a44; margin-top: 10px; }
+
+  /* Wall rules */
+  .walls { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-top: 24px; }
+  .wall { border-radius: 10px; padding: 16px 14px 14px; min-height: 190px; color: var(--plaster); display: flex; flex-direction: column; justify-content: space-between; }
+  .wall b { font-family: "Instrument Serif"; font-weight: 400; font-size: 1.35rem; line-height: 1.05; display: block; }
+  .wall p { font-size: .76rem; line-height: 1.4; opacity: .9; margin-top: 8px; }
+  .wall code { font: 600 .72rem "Archivo"; font-stretch: 75%; opacity: .75; }
+  .wall.light { color: var(--ink); box-shadow: inset 0 0 0 1px #d9d8d4; }
+  .rules { margin-top: 22px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; font-size: .9rem; color: #333a44; }
+  .rules b { color: var(--ink); }
+
+  /* Phones */
+  .phones { display: flex; gap: 26px; flex-wrap: wrap; margin-top: 28px; }
+  .phone { width: 290px; height: 620px; border-radius: 40px; overflow: hidden; position: relative; flex: none;
+           box-shadow: 0 0 0 10px #14171c, 0 30px 60px -20px rgba(20,25,35,.45); }
+  .cap { width: 290px; margin-top: 18px; font-size: .84rem; color: var(--soft); }
+  .cap b { color: var(--ink); display: block; font-size: .92rem; }
+
+  /* The "next" strip, shared by every screen: where to go after this one */
+  .next { position: absolute; left: 12px; right: 12px; bottom: 14px; background: var(--plan); color: var(--ink); border-radius: 18px;
+          display: grid; grid-template-columns: 38px 1fr auto; gap: 10px; align-items: center; padding: 10px 14px 10px 10px;
+          box-shadow: 0 12px 26px -8px rgba(0,0,0,.45); }
+  .next .arrow { width: 38px; height: 38px; border-radius: 50%; background: var(--ink); display: grid; place-items: center; }
+  .next .arrow svg { width: 18px; height: 18px; }
+  .next small { font-size: .7rem; color: var(--soft); display: block; line-height: 1.2; }
+  .next b { font-size: .86rem; line-height: 1.2; display: block; }
+  .next .m { text-align: right; font-stretch: 70%; font-weight: 700; font-size: 1.55rem; line-height: .95; }
+  .next .m small { font-stretch: 100%; font-weight: 500; font-size: .66rem; }
+
+  /* Room screens (artworks): the wall is the background */
+  .room { color: var(--plaster); height: 100%; }
+  .room .top { display: flex; justify-content: space-between; padding: 44px 20px 0; font-size: .78rem; opacity: .85; }
+  .room .hang { height: 300px; display: flex; justify-content: center; align-items: center; padding: 18px 26px 6px; }
+  .room .hang img { max-height: 100%; width: auto; max-width: 100%; object-fit: contain; padding: 7px; background: #15110e;
+                    box-shadow: 0 22px 34px -12px rgba(0,0,0,.6); }
+  .room .hang.gilt img { background: linear-gradient(135deg, #b48a3a, #e0c06e 40%, #8d6a26); padding: 8px; }
+  .room .hang.plinth { align-items: flex-end; }
+  .room .hang.plinth img { padding: 0; background: none; box-shadow: none; filter: drop-shadow(0 24px 22px rgba(0,0,0,.55)); max-height: 92%; }
+  .room .label { margin: 14px 20px 0; padding: 12px 14px; background: var(--plaster); color: #241e1a; border-radius: 2px; }
+  .room .label h4 { font-family: "Instrument Serif"; font-weight: 400; font-size: 1.45rem; line-height: 1.05; }
+  .room .label p { font-size: .76rem; line-height: 1.45; margin-top: 4px; color: #4b443e; }
+  .room .why { margin: 10px 20px 0; font-size: .7rem; opacity: .7; }
+
+  /* Plan (map) screen */
+  .plan { background: var(--plan); height: 100%; position: relative; }
+  .plan .map { position: absolute; inset: 0 0 auto; height: 330px; overflow: hidden;
+               background:
+                 linear-gradient(90deg, transparent 0 47%, #fff 47% 50%, transparent 50%),
+                 linear-gradient(0deg, transparent 0 62%, #fff 62% 64.5%, transparent 64.5%),
+                 linear-gradient(28deg, transparent 0 30%, #fff 30% 31.6%, transparent 31.6%),
+                 linear-gradient(100deg, #c9d9df 0 22%, var(--plan) 22%); }
+  .plan .map::after { content: ""; position: absolute; inset: 0;
+       background: repeating-linear-gradient(0deg, transparent 0 39px, rgba(27,36,48,.05) 39px 40px), repeating-linear-gradient(90deg, transparent 0 39px, rgba(27,36,48,.05) 39px 40px); }
+  .plan .search { position: absolute; top: 44px; left: 14px; right: 14px; z-index: 3; background: #fff; border-radius: 12px; padding: 11px 14px; font-size: .82rem; color: var(--soft); box-shadow: 0 6px 18px rgba(27,36,48,.12); }
+  .plan .route { position: absolute; z-index: 2; left: 150px; top: 205px; width: 70px; height: 70px; border-left: 3px dashed var(--brass); border-bottom: 3px dashed var(--brass); border-radius: 0 0 0 30px; transform: rotate(180deg); }
+  .plan .you { position: absolute; z-index: 3; left: 142px; top: 268px; width: 16px; height: 16px; border-radius: 50%; background: #2f6fe4; box-shadow: 0 0 0 8px rgba(47,111,228,.18), 0 0 0 2px #fff; }
+  .plan .swatch { position: absolute; z-index: 3; width: 16px; height: 16px; border-radius: 4px; border: 2px solid #fff; box-shadow: 0 2px 5px rgba(0,0,0,.25); }
+  .plan .bld { position: absolute; z-index: 3; width: 14px; height: 14px; border-radius: 50%; background: var(--ink); border: 2px solid #fff; box-shadow: 0 2px 5px rgba(0,0,0,.25); }
+  .plan .target { position: absolute; z-index: 4; left: 206px; top: 182px; width: 40px; height: 40px; border-radius: 50%; border: 3px solid var(--brass); background: center/cover; box-shadow: 0 4px 10px rgba(0,0,0,.3); }
+  .plan .sheet { position: absolute; left: 0; right: 0; top: 300px; bottom: 0; background: #fff; border-radius: 22px 22px 0 0; padding: 10px 16px 0; box-shadow: 0 -8px 24px rgba(27,36,48,.1); }
+  .plan .grab { width: 40px; height: 4px; border-radius: 4px; background: var(--plan-line); margin: 0 auto 12px; }
+  .plan .big-next { display: grid; grid-template-columns: 1fr auto; align-items: end; padding-bottom: 12px; border-bottom: 2px solid var(--ink); }
+  .plan .big-next small { color: var(--soft); font-size: .74rem; }
+  .plan .big-next h3 { font-family: "Instrument Serif"; font-weight: 400; font-size: 1.7rem; line-height: 1; margin-top: 2px; }
+  .plan .big-next .m { font-stretch: 65%; font-weight: 700; font-size: 3rem; line-height: .8; text-align: right; }
+  .plan .big-next .m small { display: block; font-stretch: 100%; font-weight: 500; font-size: .7rem; line-height: 1.6; }
+  .plan .row { display: grid; grid-template-columns: 10px 1fr auto; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid #ecedea; font-size: .84rem; }
+  .plan .row i { width: 10px; height: 26px; border-radius: 2px; }
+  .plan .row small { color: var(--soft); font-size: .72rem; display: block; }
+  .plan .row .m { font-stretch: 70%; font-weight: 700; font-size: 1.05rem; }
+  .plan .scanbtn { position: absolute; right: 16px; top: 250px; z-index: 5; background: var(--brass); color: #22170f; border-radius: 999px; padding: 11px 16px; font-weight: 700; font-size: .8rem; box-shadow: 0 8px 18px rgba(0,0,0,.25); }
+
+  /* Outdoor screen (landmarks): no wall, the sky is the room */
+  .out { background: var(--plan); height: 100%; }
+  .out .photo { height: 330px; background: center/cover; position: relative; }
+  .out .photo::after { content: ""; position: absolute; inset: auto 0 0; height: 120px; background: linear-gradient(transparent, rgba(16,20,26,.75)); }
+  .out .photo h4 { position: absolute; z-index: 2; left: 18px; bottom: 14px; right: 18px; color: #fff; font-family: "Instrument Serif"; font-weight: 400; font-size: 2.1rem; line-height: 1; }
+  .out .photo .top { position: absolute; z-index: 2; top: 44px; left: 18px; right: 18px; display: flex; justify-content: space-between; color: #fff; font-size: .78rem; }
+  .out .facts { display: grid; grid-template-columns: repeat(3, 1fr); padding: 14px 18px 0; }
+  .out .facts b { display: block; font-stretch: 70%; font-weight: 700; font-size: 1.35rem; line-height: 1; }
+  .out .facts span { font-size: .68rem; color: var(--soft); }
+  .out p { padding: 12px 18px 0; font-size: .8rem; line-height: 1.5; color: #333a44; }
+
+  @media (max-width: 1000px) { .walls { grid-template-columns: repeat(3, 1fr); } .rules { grid-template-columns: 1fr; } .phones { justify-content: center; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>The city is the museum</h1>
+  <p class="lede">One idea, joining Salon and Atlas. The map is the floor plan: every street is a corridor and every sight is a room. Outside, you navigate a calm, colourless plan. Step into a painting or a statue and the screen becomes a gallery room, its wall painted the colour a curator would choose for that work. At the bottom of every screen, the next room: what it is, which way, and how many metres.</p>
+
+  <h2>The wall follows the work</h2>
+  <p class="sec-intro">Museums don't use one wall colour. They choose it per room, and the reasons are well documented. Six walls cover almost everything in Artify's collection, and the app picks one from the work's date and type.</p>
+  <div class="walls">
+    <div class="wall" style="background:var(--w-renaissance)"><div><b>Renaissance blue</b><p>Up to 1600. The National Gallery in London rehung its Renaissance rooms on dark blue in 2025, where the paintings look "radiant".</p></div><code>#1F2C48</code></div>
+    <div class="wall" style="background:var(--w-golden)"><div><b>Rijks grey</b><p>1600–1750, the Dutch and Flemish golden age. The Rijksmuseum's architect replaced white with deep blue-grey, because white overwhelms the objects.</p></div><code>#3E4A54</code></div>
+    <div class="wall" style="background:var(--w-romantic)"><div><b>Salon crimson</b><p>1750–1860. The classic 19th-century gallery red, long held to be the best foil for gilt-framed paintings.</p></div><code>#6A2329</code></div>
+    <div class="wall" style="background:var(--w-salon)"><div><b>Grey-green</b><p>1860–1910. The older gallery neutral; soft enough for Impressionist light and colour.</p></div><code>#4F5E4E</code></div>
+    <div class="wall" style="background:var(--w-stone)"><div><b>Stone</b><p>Any sculpture. Darker than the marble, so it glows, but muted, because a very saturated wall starts to overpower the work (V&amp;A Raphael Court).</p></div><code>#46423E</code></div>
+    <div class="wall light" style="background:var(--w-modern)"><div><b>White cube</b><p>After 1910. Modern art was made for white walls, so it gets them.</p></div><code>#EFEEEC</code></div>
+  </div>
+  <div class="rules">
+    <p><b>Dark walls make art look lighter.</b> A painting reads brighter and more saturated against a wall darker than itself, which is why the rooms are deep and the plan stays pale.</p>
+    <p><b>Only the art is colourful.</b> The interface is ink, plaster and one brass accent, so no button competes with a Titian. Brass is used only for "scan" and "go next".</p>
+    <p><b>Metres are the hero number.</b> Distances are set large in narrow numerals, the way a floor plan marks room numbers. Walking minutes sit underneath.</p>
+  </div>
+
+  <h2>Five screens</h2>
+  <div class="phones">
+    <div>
+      <div class="phone"><div class="plan">
+        <div class="map"></div>
+        <div class="search">Search 40,000 sights</div>
+        <span class="route"></span>
+        <span class="you"></span>
+        <span class="target" style="background-image:url(https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Belem_Tower_-_April_2019_%282%29.jpg/1280px-Belem_Tower_-_April_2019_%282%29.jpg)"></span>
+        <span class="bld" style="left:236px;top:120px"></span><span class="bld" style="left:70px;top:150px"></span><span class="bld" style="left:250px;top:250px"></span>
+        <span class="swatch" style="left:110px;top:118px;background:var(--w-renaissance)"></span>
+        <span class="swatch" style="left:190px;top:136px;background:var(--w-stone)"></span>
+        <span class="swatch" style="left:96px;top:222px;background:var(--w-romantic)"></span>
+        <span class="scanbtn">Scan</span>
+        <div class="sheet">
+          <div class="grab"></div>
+          <div class="big-next">
+            <div><small>Closest to you</small><h3>Belém Tower</h3><small>Fortified tower, 1515</small></div>
+            <div class="m">350<small>metres, 4 min</small></div>
+          </div>
+          <div class="row"><i style="background:var(--ink)"></i><div>Monument to the Discoveries<small>Monument, 1960</small></div><span class="m">900 m</span></div>
+          <div class="row"><i style="background:var(--ink)"></i><div>Jerónimos Monastery<small>Monastery, 1502</small></div><span class="m">1.1 km</span></div>
+          <div class="row"><i style="background:var(--w-renaissance)"></i><div>Panels of São Vicente<small>Nuno Gonçalves, about 1470</small></div><span class="m">4.6 km</span></div>
+        </div>
+      </div></div>
+      <p class="cap"><b>The plan</b>A pale, calm map. Buildings are ink dots; artworks are small swatches in their wall colour, so you can see what kind of art is near before you go.</p>
+    </div>
+
+    <div>
+      <div class="phone"><div class="room" style="background:var(--w-renaissance)">
+        <div class="top"><span>Uffizi, Florence</span><span>Save</span></div>
+        <div class="hang gilt"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg/1280px-Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg" alt=""></div>
+        <div class="label"><h4>The Birth of Venus</h4><p>Sandro Botticelli, about 1485<br>Tempera on canvas, 172 × 278 cm</p></div>
+        <p class="why">Renaissance blue: painted before 1600</p>
+        <div class="next">
+          <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="#efebe5" stroke-width="2.4" stroke-linecap="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span>
+          <div><small>Next, same room</small><b>Primavera</b></div>
+          <div class="m">12<small>metres</small></div>
+        </div>
+      </div></div>
+      <p class="cap"><b>A painting</b>Hung in a gilt frame on Renaissance blue, with a printed wall label. The next work in the same museum is 12 metres away.</p>
+    </div>
+
+    <div>
+      <div class="phone"><div class="room" style="background:var(--w-golden)">
+        <div class="top"><span>Rijksmuseum, Amsterdam</span><span>Save</span></div>
+        <div class="hang"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/La_ronda_de_noche%2C_por_Rembrandt_van_Rijn.jpg/1280px-La_ronda_de_noche%2C_por_Rembrandt_van_Rijn.jpg" alt=""></div>
+        <div class="label"><h4>The Night Watch</h4><p>Rembrandt, 1642<br>Oil on canvas, 379.5 × 453.5 cm</p></div>
+        <p class="why">Rijks grey: Dutch golden age</p>
+        <div class="next">
+          <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="#efebe5" stroke-width="2.4" stroke-linecap="round" style="transform:rotate(70deg)"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span>
+          <div><small>Next in this museum</small><b>The Milkmaid</b></div>
+          <div class="m">40<small>metres</small></div>
+        </div>
+      </div></div>
+      <p class="cap"><b>Another era, another wall</b>The same screen on deep blue-grey, as the Rijksmuseum itself hangs Rembrandt.</p>
+    </div>
+
+    <div>
+      <div class="phone"><div class="room" style="background:var(--w-stone)">
+        <div class="top"><span>Galleria dell'Accademia</span><span>Save</span></div>
+        <div class="hang plinth"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Michelangelo%27s_David_-_right_view_2.jpg/1280px-Michelangelo%27s_David_-_right_view_2.jpg" alt=""></div>
+        <div class="label"><h4>David</h4><p>Michelangelo, 1501–1504<br>Marble, 517 cm tall</p></div>
+        <p class="why">Stone: every sculpture</p>
+        <div class="next">
+          <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="#efebe5" stroke-width="2.4" stroke-linecap="round" style="transform:rotate(150deg)"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span>
+          <div><small>Next nearby</small><b>Bacchus, Michelangelo</b></div>
+          <div class="m">1.0<small>km, 13 min</small></div>
+        </div>
+      </div></div>
+      <p class="cap"><b>A sculpture</b>Shown unframed, as sculpture is, on a stone wall darker than the marble so the statue stands out.</p>
+    </div>
+
+    <div>
+      <div class="phone"><div class="out">
+        <div class="photo" style="background-image:url(https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Belem_Tower_-_April_2019_%282%29.jpg/1280px-Belem_Tower_-_April_2019_%282%29.jpg)">
+          <div class="top"><span>Lisbon, Portugal</span><span>Save</span></div>
+          <h4>Belém Tower</h4>
+        </div>
+        <div class="facts"><div><b>1515</b><span>Built</span></div><div><b>30 m</b><span>Tall</span></div><div><b>UNESCO</b><span>Since 1983</span></div></div>
+        <p>A fortified tower at the mouth of the Tagus, where Portuguese explorers set out. By Francisco de Arruda, in the Manueline style.</p>
+        <div class="next">
+          <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="#efebe5" stroke-width="2.4" stroke-linecap="round" style="transform:rotate(80deg)"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span>
+          <div><small>Next nearby</small><b>Monument to the Discoveries</b></div>
+          <div class="m">900<small>metres, 11 min</small></div>
+        </div>
+      </div></div>
+      <p class="cap"><b>A landmark</b>Buildings are outdoors, so there's no wall: the photo is the room, and the plan colours carry on underneath.</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>
