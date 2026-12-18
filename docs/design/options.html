@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artify: three design directions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600;700&family=Archivo:wdth,wght@62..125,400..800&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --page: #f6f7f8; --text: #1d2026; --soft: #5b616b; }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--page); color: var(--text); font: 16px/1.55 "Hanken Grotesk", system-ui, sans-serif; }
+  img { display: block; max-width: 100%; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 56px 28px 96px; }
+  .intro h1 { font-size: 2.4rem; line-height: 1.1; letter-spacing: -0.02em; font-weight: 700; }
+  .intro p { color: var(--soft); max-width: 62ch; margin-top: 12px; }
+
+  .option { margin-top: 72px; display: grid; grid-template-columns: 340px 1fr; gap: 48px; align-items: start; }
+  .about h2 { font-size: 1.9rem; line-height: 1.15; letter-spacing: -0.015em; }
+  .about .kicker { color: var(--soft); font-size: .95rem; margin-bottom: 6px; }
+  .about p { margin-top: 14px; color: #33373f; }
+  .about ul { margin: 14px 0 0 1.1em; padding: 0; color: #33373f; }
+  .about li { margin-top: 6px; }
+  .swatches { display: flex; gap: 8px; margin-top: 22px; flex-wrap: wrap; }
+  .sw { width: 58px; }
+  .sw i { display: block; height: 44px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
+  .sw span { display: block; font-size: .7rem; color: var(--soft); margin-top: 4px; line-height: 1.25; }
+  .type { margin-top: 18px; font-size: .85rem; color: var(--soft); }
+  .phones { display: flex; gap: 28px; flex-wrap: wrap; }
+  .phone { width: 300px; height: 640px; border-radius: 40px; overflow: hidden; position: relative; flex: none;
+           box-shadow: 0 0 0 10px #15171b, 0 30px 60px -20px rgba(20,25,35,.45); }
+  .phone .scroll { height: 100%; overflow: hidden; }
+  .caption { width: 300px; text-align: center; color: var(--soft); font-size: .85rem; margin-top: 18px; }
+
+  /* ── A. Salon ─────────────────────────────────────────────── */
+  .salon { --wall: #7a2e28; --blue: #24384c; --sage: #5c6a56; --plaster: #efebe5; --brass: #c09a45;
+           font-family: "Hanken Grotesk", sans-serif; color: var(--plaster); }
+  .salon .scroll { background: var(--wall); }
+  .salon .bar { display: flex; justify-content: space-between; align-items: center; padding: 46px 22px 0; font-size: .8rem; }
+  .salon .logo { font-family: "Instrument Serif"; font-size: 1.5rem; letter-spacing: .01em; }
+  .salon .hero { padding: 20px 22px 0; }
+  .salon h3 { font-family: "Instrument Serif"; font-weight: 400; font-size: 2.6rem; line-height: .98; }
+  .salon h3 em { font-style: italic; }
+  .salon .frame { margin: 22px 22px 0; padding: 10px; background: #1b1512; box-shadow: 0 18px 30px -10px rgba(0,0,0,.55); }
+  .salon .frame { margin-left: 44px; margin-right: 44px; } .salon .frame img { aspect-ratio: 1/1; object-position: center 30%; object-fit: cover; width: 100%; }
+  .salon .label { margin: 14px 44px 0; background: var(--plaster); color: #2a221e; padding: 12px 14px; font-size: .78rem; line-height: 1.4; }
+  .salon .label b { font-family: "Instrument Serif"; font-weight: 400; font-size: 1.15rem; display: block; }
+  .salon .scan { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); background: var(--brass); color: #22170f;
+                 border-radius: 999px; padding: 14px 26px; font-weight: 700; font-size: .9rem; box-shadow: 0 10px 24px rgba(0,0,0,.35); white-space: nowrap; }
+  .salon.blue .scroll { background: var(--blue); }
+  .salon .detail-img { height: 320px; display: flex; justify-content: center; padding: 56px 30px 18px; }
+  .salon .detail-img img { height: 100%; width: auto; max-width: 100%; object-fit: contain; padding: 8px; background: #1b1512; box-shadow: 0 18px 30px -10px rgba(0,0,0,.6); }
+  .salon .body { padding: 6px 22px; }
+  .salon .body h4 { font-family: "Instrument Serif"; font-weight: 400; font-size: 2rem; line-height: 1.02; }
+  .salon .body .by { margin-top: 6px; font-size: .85rem; opacity: .85; }
+  .salon .body p { margin-top: 14px; font-size: .85rem; line-height: 1.55; opacity: .92; }
+  .salon .facts { margin-top: 14px; display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; font-size: .78rem; }
+  .salon .facts dt { opacity: .65; }
+
+  /* ── B. Atlas ─────────────────────────────────────────────── */
+  .atlas { --paper: #f3f5f2; --green: #1f5e4b; --ochre: #d39b2a; --sea: #b4d2de; --ink: #1b2430; --line: #c9d3cc;
+           font-family: "Archivo", sans-serif; color: var(--ink); }
+  .atlas .scroll { background: var(--paper); }
+  .atlas .map { height: 360px; position: relative; background:
+      radial-gradient(ellipse 60% 40% at 75% 35%, transparent 58%, rgba(31,94,75,.18) 59%, transparent 61%),
+      radial-gradient(ellipse 45% 30% at 75% 35%, transparent 58%, rgba(31,94,75,.22) 59%, transparent 61%),
+      radial-gradient(ellipse 30% 20% at 75% 35%, transparent 58%, rgba(31,94,75,.26) 59%, transparent 61%),
+      radial-gradient(ellipse 80% 55% at 30% 80%, transparent 58%, rgba(31,94,75,.14) 59%, transparent 61%),
+      linear-gradient(100deg, var(--sea) 0 34%, #e7ece4 34.5% 100%); }
+  .atlas .map::after { content: ""; position: absolute; inset: 0; background:
+      repeating-linear-gradient(0deg, transparent 0 59px, rgba(27,36,48,.07) 59px 60px),
+      repeating-linear-gradient(90deg, transparent 0 59px, rgba(27,36,48,.07) 59px 60px); }
+  .atlas .search { position: absolute; top: 48px; left: 16px; right: 16px; background: #fff; border-radius: 12px; padding: 12px 14px;
+                   font-size: .85rem; color: #6a7380; box-shadow: 0 6px 18px rgba(27,36,48,.12); z-index: 2; }
+  .atlas .pin { position: absolute; z-index: 2; width: 14px; height: 14px; border-radius: 50%; background: var(--green); border: 3px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+  .atlas .pin.art { background: var(--ochre); }
+  .atlas .pin.big { width: 34px; height: 34px; border: 3px solid #fff; background: var(--green) center/cover; }
+  .atlas .you { position: absolute; z-index: 2; left: 52%; top: 56%; width: 16px; height: 16px; border-radius: 50%; background: #2f6fe4; box-shadow: 0 0 0 8px rgba(47,111,228,.18), 0 0 0 2px #fff; }
+  .atlas .sheet { position: absolute; left: 0; right: 0; top: 330px; bottom: 0; background: #fff; border-radius: 22px 22px 0 0; padding: 10px 18px 0; box-shadow: 0 -8px 24px rgba(27,36,48,.1); }
+  .atlas .grab { width: 40px; height: 4px; border-radius: 4px; background: var(--line); margin: 0 auto 14px; }
+  .atlas .sheet h3 { font-stretch: 115%; font-weight: 800; font-size: 1.35rem; letter-spacing: -.01em; }
+  .atlas .sheet .sub { font-size: .8rem; color: #5e6875; margin-top: 2px; }
+  .atlas .row { display: grid; grid-template-columns: 58px 1fr auto; gap: 12px; align-items: center; padding: 11px 0; border-bottom: 1px solid #e8ece9; }
+  .atlas .row img { width: 58px; height: 58px; border-radius: 10px; object-fit: cover; }
+  .atlas .row b { font-size: .9rem; display: block; line-height: 1.2; }
+  .atlas .row small { font-size: .74rem; color: #5e6875; }
+  .atlas .dist { font-stretch: 75%; font-weight: 700; font-size: 1.05rem; color: var(--green); text-align: right; line-height: 1; }
+  .atlas .dist small { display: block; font-stretch: 100%; font-weight: 500; font-size: .65rem; }
+  .atlas .fab { position: absolute; right: 18px; top: 290px; z-index: 3; width: 58px; height: 58px; border-radius: 50%; background: var(--ochre); display: grid; place-items: center; box-shadow: 0 8px 18px rgba(0,0,0,.2); }
+  .atlas .fab i { width: 22px; height: 22px; border: 3px solid var(--ink); border-radius: 6px; }
+  .atlas .dhero { height: 270px; background: center/cover; position: relative; }
+  .atlas .coord { position: absolute; left: 16px; bottom: 14px; background: rgba(255,255,255,.92); border-radius: 8px; padding: 6px 10px; font-stretch: 75%; font-weight: 600; font-size: .8rem; }
+  .atlas .dbody { padding: 18px; }
+  .atlas .dbody h4 { font-stretch: 120%; font-weight: 800; font-size: 1.7rem; line-height: 1.05; letter-spacing: -.015em; }
+  .atlas .dbody .by { color: #5e6875; font-size: .85rem; margin-top: 6px; }
+  .atlas .stats { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 16px; border-top: 2px solid var(--ink); }
+  .atlas .stats div { padding: 10px 0; }
+  .atlas .stats b { display: block; font-stretch: 75%; font-size: 1.45rem; font-weight: 700; line-height: 1; }
+  .atlas .stats span { font-size: .7rem; color: #5e6875; }
+  .atlas .dbody p { font-size: .84rem; margin-top: 12px; line-height: 1.55; color: #2f3845; }
+  .atlas .go { margin-top: 16px; background: var(--green); color: #fff; text-align: center; border-radius: 12px; padding: 13px; font-weight: 700; font-size: .9rem; }
+
+  /* ── C. Postcard ──────────────────────────────────────────── */
+  .post { --ground: #e8eef6; --air: #2350a8; --red: #d8352a; --stamp: #f2c230; --ink: #1e2230;
+          font-family: "Atkinson Hyperlegible", sans-serif; color: var(--ink); }
+  .post .scroll { background: var(--ground); }
+  .post .top { padding: 48px 20px 0; display: flex; justify-content: space-between; align-items: center; }
+  .post .logo { font-family: "Bricolage Grotesque"; font-weight: 800; font-size: 1.45rem; letter-spacing: -.02em; color: var(--air); }
+  .post .count { background: #fff; border-radius: 999px; padding: 5px 12px; font-size: .75rem; font-weight: 700; }
+  .post h3 { font-family: "Bricolage Grotesque"; font-weight: 800; font-size: 2.3rem; line-height: .95; letter-spacing: -.03em; padding: 18px 20px 0; }
+  .post .card { margin: 18px 20px 0; background: #fff; padding: 10px 10px 12px; border-radius: 4px; transform: rotate(-2deg);
+                box-shadow: 0 14px 26px -12px rgba(30,34,48,.35); position: relative;
+                border: 6px solid transparent; border-image: repeating-linear-gradient(45deg, var(--red) 0 10px, #fff 10px 20px, var(--air) 20px 30px, #fff 30px 40px) 6; }
+  .post .card img { aspect-ratio: 3/2; object-fit: cover; width: 100%; }
+  .post .card .meta { display: flex; justify-content: space-between; align-items: end; margin-top: 10px; }
+  .post .card b { font-family: "Bricolage Grotesque"; font-size: 1.1rem; line-height: 1.1; display: block; }
+  .post .card small { font-size: .72rem; color: #59606e; }
+  .post .stampbox { position: absolute; right: 18px; top: 18px; width: 56px; height: 66px; background: var(--stamp); padding: 4px;
+                    clip-path: polygon(0 4%,4% 0,8% 4%,12% 0,16% 4%,20% 0,24% 4%,28% 0,32% 4%,36% 0,40% 4%,44% 0,48% 4%,52% 0,56% 4%,60% 0,64% 4%,68% 0,72% 4%,76% 0,80% 4%,84% 0,88% 4%,92% 0,96% 4%,100% 0,100% 100%,0 100%); }
+  .post .stampbox img { width: 100%; height: 100%; object-fit: cover; }
+  .post .postmark { position: absolute; right: 52px; top: 52px; width: 70px; height: 70px; border: 2px solid rgba(216,53,42,.75); border-radius: 50%;
+                    display: grid; place-items: center; text-align: center; font-family: "Bricolage Grotesque"; font-weight: 700; font-size: .55rem; color: rgba(216,53,42,.85); transform: rotate(-14deg); line-height: 1.15; }
+  .post .scanbig { margin: 24px 20px 0; background: var(--red); color: #fff; border-radius: 16px; padding: 16px; font-family: "Bricolage Grotesque"; font-weight: 800; font-size: 1.15rem; display: flex; justify-content: space-between; align-items: center; }
+  .post .scanbig span { font-family: "Atkinson Hyperlegible"; font-weight: 400; font-size: .75rem; opacity: .9; display: block; }
+  .post .wall { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 16px 20px; }
+  .post .mini { background: #fff; padding: 6px 6px 8px; border-radius: 3px; box-shadow: 0 8px 16px -10px rgba(30,34,48,.4); }
+  .post .mini:nth-child(odd) { transform: rotate(-1.5deg); } .post .mini:nth-child(even) { transform: rotate(1.8deg); }
+  .post .mini img { aspect-ratio: 1; object-fit: cover; width: 100%; }
+  .post .mini b { font-size: .72rem; display: block; margin-top: 5px; line-height: 1.2; }
+  .post .mini.locked { background: transparent; box-shadow: none; border: 2px dashed #a8b4c6; display: grid; place-items: center; min-height: 140px; font-size: .72rem; color: #66728a; text-align: center; padding: 10px; }
+  .post .shelf-title { padding: 20px 20px 0; font-family: "Bricolage Grotesque"; font-weight: 800; font-size: 1.3rem; }
+  .post .shelf-sub { padding: 2px 20px 0; font-size: .8rem; color: #59606e; }
+  .post .progress { margin: 12px 20px 0; height: 10px; border-radius: 99px; background: #fff; overflow: hidden; }
+  .post .progress i { display: block; height: 100%; width: 38%; background: var(--air); }
+
+  @media (max-width: 900px) { .option { grid-template-columns: 1fr; } .phones { justify-content: center; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="intro">
+    <h1>Three directions for Artify</h1>
+    <p>Each one starts from a different answer to "what is Artify?" and shows two real screens with real sights. Pick one, or mix: for example the Atlas map with Salon sight pages. Fonts and colours are proposals, ready to tune.</p>
+  </header>
+
+  <!-- A -->
+  <section class="option">
+    <div class="about">
+      <p class="kicker">Direction A</p>
+      <h2>Salon: every sight gets its own gallery room</h2>
+      <p>Artify as a walk through a great museum. Screens are painted in historic museum wall colours: Uffizi red for paintings, Prussian blue for sculpture, sage for buildings. Works hang in thin dark frames with a printed wall label underneath.</p>
+      <ul>
+        <li>Photo-first and dark, so paintings glow</li>
+        <li>The room colour changes with what you scanned</li>
+        <li>An elegant serif for titles, a clean sans for facts</li>
+      </ul>
+      <div class="swatches">
+        <div class="sw"><i style="background:#7a2e28"></i><span>Uffizi red #7A2E28</span></div>
+        <div class="sw"><i style="background:#24384c"></i><span>Prussian #24384C</span></div>
+        <div class="sw"><i style="background:#5c6a56"></i><span>Sage #5C6A56</span></div>
+        <div class="sw"><i style="background:#efebe5"></i><span>Plaster #EFEBE5</span></div>
+        <div class="sw"><i style="background:#c09a45"></i><span>Brass #C09A45</span></div>
+      </div>
+      <p class="type">Type: Instrument Serif for titles, Hanken Grotesk for text.</p>
+    </div>
+    <div>
+      <div class="phones">
+        <div>
+          <div class="phone salon"><div class="scroll">
+            <div class="bar"><span class="logo">Artify</span><span>Collection</span></div>
+            <div class="hero"><h3>What am I <em>looking</em> at?</h3></div>
+            <div class="frame"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/1665_Girl_with_a_Pearl_Earring.jpg/1280px-1665_Girl_with_a_Pearl_Earring.jpg" alt=""></div>
+            <div class="label"><b>Girl with a Pearl Earring</b>Johannes Vermeer, about 1665<br>Oil on canvas. Mauritshuis, The Hague</div>
+            <div class="scan">Scan a painting or building</div>
+          </div></div>
+          <p class="caption">Home: today's work, hung on the wall</p>
+        </div>
+        <div>
+          <div class="phone salon blue"><div class="scroll">
+            <div class="detail-img"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Michelangelo%27s_David_-_right_view_2.jpg/1280px-Michelangelo%27s_David_-_right_view_2.jpg" alt=""></div>
+            <div class="body">
+              <h4>David</h4>
+              <p class="by">Michelangelo, 1501–1504</p>
+              <p>A 5.17-metre marble statue of the biblical hero, carved from a single block that other sculptors had abandoned.</p>
+              <dl class="facts"><dt>Where</dt><dd>Galleria dell'Accademia, Florence</dd><dt>Material</dt><dd>Carrara marble</dd></dl>
+            </div>
+          </div></div>
+          <p class="caption">A sculpture opens in the blue room</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- B -->
+  <section class="option">
+    <div class="about">
+      <p class="kicker">Direction B</p>
+      <h2>Atlas: the map is the home page</h2>
+      <p>Artify as a field guide. You open the app onto a map of where you are, with a sheet of what's nearby. Distances and coordinates become part of the typography, set in narrow numerals, and topographic lines give it texture.</p>
+      <ul>
+        <li>Light, practical, made for walking around a city</li>
+        <li>Green pins for landmarks, ochre for artworks</li>
+        <li>One type family that stretches wide for titles and narrow for numbers</li>
+      </ul>
+      <div class="swatches">
+        <div class="sw"><i style="background:#1f5e4b"></i><span>Survey green #1F5E4B</span></div>
+        <div class="sw"><i style="background:#d39b2a"></i><span>Ochre #D39B2A</span></div>
+        <div class="sw"><i style="background:#b4d2de"></i><span>Sea #B4D2DE</span></div>
+        <div class="sw"><i style="background:#f3f5f2"></i><span>Chart paper #F3F5F2</span></div>
+        <div class="sw"><i style="background:#1b2430"></i><span>Ink #1B2430</span></div>
+      </div>
+      <p class="type">Type: Archivo, a variable family, wide for titles and condensed for numbers.</p>
+    </div>
+    <div>
+      <div class="phones">
+        <div>
+          <div class="phone atlas"><div class="scroll">
+            <div class="map">
+              <div class="search">Search 50,000 sights</div>
+              <span class="pin big" style="left:58%;top:40%;background-image:url(https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Belem_Tower_-_April_2019_%282%29.jpg/1280px-Belem_Tower_-_April_2019_%282%29.jpg)"></span>
+              <span class="pin" style="left:70%;top:30%"></span><span class="pin art" style="left:80%;top:48%"></span>
+              <span class="pin" style="left:44%;top:70%"></span><span class="pin art" style="left:66%;top:66%"></span>
+              <span class="you"></span>
+            </div>
+            <span class="fab"><i></i></span>
+            <div class="sheet">
+              <div class="grab"></div>
+              <h3>Near you in Belém</h3>
+              <p class="sub">12 landmarks and 31 artworks within 2 km</p>
+              <div class="row"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Belem_Tower_-_April_2019_%282%29.jpg/1280px-Belem_Tower_-_April_2019_%282%29.jpg" alt=""><div><b>Belém Tower</b><small>Fortified tower, 1515</small></div><div class="dist">350<small>metres</small></div></div>
+              <div class="row"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/1502_legte_K%C3%B6nig_Manuel_I._den_Grundstein_f%C3%BCr_das_Hieronymus_Kloster_in_Lissabon._06.jpg/1280px-1502_legte_K%C3%B6nig_Manuel_I._den_Grundstein_f%C3%BCr_das_Hieronymus_Kloster_in_Lissabon._06.jpg" alt=""><div><b>Jerónimos Monastery</b><small>Monastery, 1502</small></div><div class="dist">1.1<small>km</small></div></div>
+            </div>
+          </div></div>
+          <p class="caption">Home: the map and what's nearby</p>
+        </div>
+        <div>
+          <div class="phone atlas"><div class="scroll">
+            <div class="dhero" style="background-image:url(https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Belem_Tower_-_April_2019_%282%29.jpg/1280px-Belem_Tower_-_April_2019_%282%29.jpg)"><span class="coord">38.6916° N, 9.2160° W</span></div>
+            <div class="dbody">
+              <h4>Belém Tower</h4>
+              <p class="by">Francisco de Arruda, 1515. Lisbon, Portugal</p>
+              <div class="stats"><div><b>1515</b><span>Built</span></div><div><b>30 m</b><span>Tall</span></div><div><b>350 m</b><span>From you</span></div></div>
+              <p>A fortified tower at the mouth of the Tagus, where Portuguese explorers set out. A UNESCO World Heritage Site with the Jerónimos Monastery.</p>
+              <div class="go">Walk there</div>
+            </div>
+          </div></div>
+          <p class="caption">A landmark page with directions</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- C -->
+  <section class="option">
+    <div class="about">
+      <p class="kicker">Direction C</p>
+      <h2>Postcard: every find is a postcard you keep</h2>
+      <p>Artify as a collecting game. Each scan becomes a postcard, stamped and postmarked with the day you found it. Your collection is a wall of postcards and badges are stamps. Bright airmail colours make it friendly and fun to share.</p>
+      <ul>
+        <li>Playful and social, made to show friends</li>
+        <li>A "stamping" moment when a scan succeeds</li>
+        <li>Collection progress per city and country</li>
+      </ul>
+      <div class="swatches">
+        <div class="sw"><i style="background:#2350a8"></i><span>Airmail #2350A8</span></div>
+        <div class="sw"><i style="background:#d8352a"></i><span>Postbox #D8352A</span></div>
+        <div class="sw"><i style="background:#f2c230"></i><span>Stamp #F2C230</span></div>
+        <div class="sw"><i style="background:#e8eef6"></i><span>Sky #E8EEF6</span></div>
+        <div class="sw"><i style="background:#1e2230"></i><span>Ink #1E2230</span></div>
+      </div>
+      <p class="type">Type: Bricolage Grotesque for titles, Atkinson Hyperlegible for text.</p>
+    </div>
+    <div>
+      <div class="phones">
+        <div>
+          <div class="phone post"><div class="scroll">
+            <div class="top"><span class="logo">Artify</span><span class="count">14 found</span></div>
+            <h3>Found something beautiful?</h3>
+            <div class="card">
+              <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Belem_Tower_-_April_2019_%282%29.jpg/1280px-Belem_Tower_-_April_2019_%282%29.jpg" alt="">
+              <div class="meta"><div><b>Belém Tower</b><small>Lisbon, Portugal</small></div></div>
+              <span class="stampbox"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Katsushika_Hokusai_-_The_Great_Wave_off_the_Coast_of_Kanagawa_LCCN2008660568.jpg/1280px-Katsushika_Hokusai_-_The_Great_Wave_off_the_Coast_of_Kanagawa_LCCN2008660568.jpg" alt=""></span>
+              <span class="postmark">LISBON<br>18 DEC<br>2026</span>
+            </div>
+            <div class="scanbig"><div>Scan it<span>Painting, statue or building</span></div><div>+</div></div>
+          </div></div>
+          <p class="caption">Home: your latest find, freshly stamped</p>
+        </div>
+        <div>
+          <div class="phone post"><div class="scroll">
+            <div class="top"><span class="logo">Artify</span><span class="count">14 found</span></div>
+            <p class="shelf-title">Lisbon</p>
+            <p class="shelf-sub">5 of 13 famous sights</p>
+            <div class="progress"><i></i></div>
+            <div class="wall">
+              <div class="mini"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Belem_Tower_-_April_2019_%282%29.jpg/1280px-Belem_Tower_-_April_2019_%282%29.jpg" alt=""><b>Belém Tower</b></div>
+              <div class="mini"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/1502_legte_K%C3%B6nig_Manuel_I._den_Grundstein_f%C3%BCr_das_Hieronymus_Kloster_in_Lissabon._06.jpg/1280px-1502_legte_K%C3%B6nig_Manuel_I._den_Grundstein_f%C3%BCr_das_Hieronymus_Kloster_in_Lissabon._06.jpg" alt=""><b>Jerónimos Monastery</b></div>
+              <div class="mini"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Katsushika_Hokusai_-_The_Great_Wave_off_the_Coast_of_Kanagawa_LCCN2008660568.jpg/1280px-Katsushika_Hokusai_-_The_Great_Wave_off_the_Coast_of_Kanagawa_LCCN2008660568.jpg" alt=""><b>The Great Wave</b></div>
+              <div class="mini locked">Padrão dos Descobrimentos<br>1.4 km away</div>
+            </div>
+          </div></div>
+          <p class="caption">Collection: a postcard wall per city</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+</body>
+</html>

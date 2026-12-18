@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+@theme {
+  /* The plan: the calm, colourless interface around the art */
+  --color-plan: #ecedea;
+  --color-line: #d5d8d2;
+  --color-paper: #ffffff;
+  --color-ink: #1b2430;
+  --color-soft: #5a6470;
+  --color-muted: #6b737d;
+  --color-plaster: #efebe5;
+  /* Brass is for two things only: scanning, and going to the next sight */
+  --color-brass: #c09a45;
+  --color-brass-deep: #7d5f1e;
+  --color-brass-soft: #f2e9d4;
+
+  /* Gallery walls, see src/lib/wall.ts */
+  --color-w-renaissance: #1f2c48;
+  --color-w-golden: #3e4a54;
+  --color-w-romantic: #6a2329;
+  --color-w-salon: #4f5e4e;
+  --color-w-stone: #46423e;
+  --color-w-modern: #efeeec;
+
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
+
+  /* Modular scale, ratio 1.25; the serif titles sit a step larger because Instrument Serif is small on the body */
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1.35;
+  --text-title: 1.95rem;
+  --text-title--line-height: 1.05;
+  --text-display: 3.05rem;
+  --text-display--line-height: 0.98;
+  --text-hero: clamp(2.8rem, 9vw, 5.2rem);
+  --text-hero--line-height: 0.95;
+
+  --animate-label-in: label-in 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-badge-in: badge-in 500ms cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
+}
+
+/* Distances and dates, set in Archivo's narrow cut like room numbers on a floor plan */
+@utility numerals {
+  font-stretch: 68%;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+@keyframes label-in {
+  from {
+    transform: translateY(48px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes badge-in {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+html {
+  background: var(--color-plan);
+  color: var(--color-ink);
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-sans);
+  
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-brass);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Long-form text from Wikipedia */
+.prose-wall p {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  max-width: 66ch;
+}
+.prose-wall p + p {
+  margin-top: 1em;
+}
+
+/* Hide scrollbars on horizontal shelves but keep them scrollable */
+.shelf {
+  scrollbar-width: none;
+}
+.shelf::-webkit-scrollbar {
+  display: none;
+}
+
+.maplibregl-popup-content {
+  font-family: var(--font-sans);
+  border-radius: 10px !important;
+  padding: 10px 12px !important;
+  box-shadow: 0 8px 24px rgb(27 36 48 / 0.18) !important;
+}
+
+/* Serif titles: Instrument Serif has one weight, so never let the browser fake a bold */
+.font-serif {
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* Gilt frame for paintings from before 1860 */
+.frame-gilt {
+  padding: clamp(6px, 1.1vw, 12px);
+  background: linear-gradient(135deg, #b48a3a, #e0c06e 40%, #8d6a26 70%, #c9a24f);
+  box-shadow: 0 26px 40px -14px rgb(0 0 0 / 0.65);
+}
+.frame-dark {
+  padding: clamp(5px, 0.8vw, 9px);
+  background: #15110e;
+  box-shadow: 0 26px 40px -14px rgb(0 0 0 / 0.6);
+}
+.frame-none {
+  box-shadow: 0 22px 36px -14px rgb(0 0 0 / 0.45);
+}
